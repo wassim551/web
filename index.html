@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HACKED BY WASSIM</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #0f0;
+        }
+
+        /* خلفية الأرقام المتساقطة */
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* حاوية الرسالة */
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border: 2px solid #0f0;
+            box-shadow: 0 0 20px #0f0;
+            max-width: 80%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px #0f0;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .glitch {
+            animation: glitch 1s linear infinite;
+        }
+
+        @keyframes glitch {
+            2%, 64% { transform: translate(2px, 0) skew(0deg); }
+            4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+            62% { transform: translate(0, 0) skew(5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="content">
+        <h1 class="glitch">SYSTEM COMPROMISED</h1>
+        <p id="text-typing"></p>
+    </div>
+
+    <audio id="hackerVoice" loop>
+        <source src="scary.mp3" type="audio/mpeg">
+    </audio><script>
+        // تأثير الأرقام المتساقطة (Matrix Effect)
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#0f0";
+            ctx.font = fontSize + "px monospace";
+
+            drops.forEach((y, i) => {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, y * fontSize);
+
+                if (y * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;}
+                drops[i]++;
+            });
+        }
+        setInterval(drawMatrix, 33);
+
+        // نص الرسالة بالإنجليزية
+        const message = "I am Wassim. If I want to hack your phone, it's the easiest thing I can do. Since you've entered this site, all your photos, accounts, and messages are now mine! 😂😂";
+        let index = 0;
+
+        function typeWriter() {
+            if (index < message.length) {
+                document.getElementById("text-typing").innerHTML += message.charAt(index);
+                index++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        // بدء الصوت والكتابة عند أول نقرة للمستخدم (بسبب قيود المتصفح)
+        window.onclick = function() {
+    // إعداد الصوت الآلي
+    const speech = new SpeechSynthesisUtterance();
+    speech.text = "I am Wassim. If I want to hack your phone, it's the easiest thing I can do. Since you've entered this site, all your photos, accounts, and messages are now mine! 😂😂";
+    speech.lang = 'en-US';
+    speech.volume = 1;
+    speech.rate = 0.7; // سرعة الكلام (بطيء مرعب)
+    speech.pitch = 0.1; // نغمة الصوت (ضخم جداً كالهكر)
+    
+    // تشغيل النطق
+    window.speechSynthesis.speak(speech);
+
+    // تشغيل ملف الصوت الخلفي (إذا كان موجوداً)
+    const bgAudio = document.getElementById('hackerVoice');
+    if (bgAudio) bgAudio.play();
+
+    // بدء كتابة النص على الشاشة
+    if(index === 0) typeWriter();
+ };
+    </script>
+</body>
+</html>
